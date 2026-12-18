@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FarmTech</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #f5f5f5; 
+            color: #333;
+        }
+        
+        header { 
+            background: linear-gradient(to right, #2e7d32, #1b5e20); 
+            color: white; 
+            padding: 20px; 
+            text-align: center; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 20px; 
+        }
+        
+        .feature-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 25px; 
+            margin: 30px 0; 
+        }
+        
+        .feature-card { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 15px; 
+            text-align: center; 
+            cursor: pointer; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 3px solid #e0e0e0;
+        }
+        
+        .feature-card:hover { 
+            background: #f9a825; 
+            transform: translateY(-5px);
+            border-color: #2e7d32;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #2e7d32;
+        }
+        
+        .section { 
+            display: none; 
+            background: white; 
+            padding: 30px; 
+            margin: 20px 0; 
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .back-btn { 
+            background: #757575; 
+            color: white; 
+            border: none; 
+            padding: 12px 20px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            margin-bottom: 20px;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-btn:hover {
+            background: #616161;
+        }
+        
+        .btn { 
+            background: #2e7d32; 
+            color: white; 
+            border: none; 
+            padding: 15px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            width: 100%; 
+            margin: 10px 0; 
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #1b5e20;
+        }
+        
+        select, input { 
+            width: 100%; 
+            padding: 15px; 
+            margin: 10px 0; 
+            border-radius: 10px; 
+            border: 2px solid #ddd;
+            font-size: 1.1rem;
+        }
+        
+        label {
+            font-weight: bold;
+            color: #2e7d32;
+            display: block;
+            margin-top: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #2e7d32;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        footer {
+            background: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                padding: 15px;
+            }
+            
+            .section {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Yahaya Ibrahim Mohammed</h1>
+        <p>Ilorin Innovation Hub Hackathon - 18 Dec 2026</p>
+        <p>Email: mohdyahaya4real@gmail.com</p>
+        
+        <div style="margin-top: 15px;">
+            <button onclick="setLanguage('en')" style="background:#2e7d32; color:white; border:none; padding:10px 20px; margin:5px; border-radius: 20px; font-weight: bold; cursor: pointer;">English</button>
+            <button onclick="setLanguage('yo')" style="background:#2e7d32; color:white; border:none; padding:10px 20px; margin:5px; border-radius: 20px; font-weight: bold; cursor: pointer;">Yoruba</button>
+            <button onclick="setLanguage('ha')" style="background:#2e7d32; color:white; border:none; padding:10px 20px; margin:5px; border-radius: 20px; font-weight: bold; cursor: pointer;">Hausa</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div style="text-align: center; margin: 30px 0;">
+            <h2 id="welcome-message">Welcome Farmer 🌾</h2>
+            <p>Your smart farming assistant for better harvests in Kwara State</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card" onclick="showSection('crop-doctor')">
+                <h3>🌾 CROP DOCTOR</h3>
+                <p>Diagnose plant diseases and get local treatments</p>
+            </div>
+            <div class="feature-card" onclick="showSection('market-price')">
+                <h3>💰 MARKET PRICE</h3>
+                <p>Today's prices at Ilorin market</p>
+            </div>
+            <div class="feature-card" onclick="showSection('weather')">
+                <h3>☀️ WEATHER</h3>
+                <p>Weather forecast for your farm</p>
+            </div>
+            <div class="feature-card" onclick="showSection('find-buyer')">
+                <h3>🤝 FIND BUYER</h3>
+                <p>Connect with buyers for your produce</p>
+            </div>
+            <div class="feature-card" onclick="showSection('profit-calculator')">
+                <h3>📊 PROFIT CALCULATOR</h3>
+                <p>Calculate your farming profits</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <button class="btn" onclick="openWhatsApp('Get daily market prices and farming tips')">
+                Get Daily Price on WhatsApp
+            </button>
+        </div>
+        
+        <div id="market-price" class="section">
+            <button class="back-btn" onclick="showHome()">← Back</button>
+            <h2>💰 MARKET PRICE TODAY</h2>
+            <p>Ilorin Market - December 18, 2026</p>
+            
+            <table style="width:100%; border-collapse: collapse;" border="1">
+                <tr style="background:#2e7d32; color:white;">
+                    <th>Crop</th>
+                    <th>Price</th>
+                    <th>Trend</th>
+                </tr>
+                <tr>
+                    <td>Maize (1 bag)</td>
+                    <td>₦85,000</td>
+                    <td style="color:green;">UP ⬆️</td>
+                </tr>
+                <tr>
+                    <td>Cassava (1 bag)</td>
+                    <td>₦45,000</td>
+                    <td style="color:red;">DOWN ⬇️</td>
+                </tr>
+                <tr>
+                    <td>Yam (1 tuber)</td>
+                    <td>₦4,500</td>
+                    <td style="color:green;">UP ⬆️</td>
+                </tr>
+                <tr>
+                    <td>Rice (1 bag)</td>
+                    <td>₦110,000</td>
+                    <td style="color:green;">UP ⬆️</td>
+                </tr>
+                <tr>
+                    <td>Tomato (1 basket)</td>
+                    <td>₦28,000</td>
+                    <td style="color:red;">DOWN ⬇️</td>
+                </tr>
+                <tr>
+                    <td>Pepper (1 basket)</td>
+                    <td>₦32,000</td>
+                    <td style="color:green;">UP ⬆️</td>
+                </tr>
+            </table>
+            
+            <div style="background:#e8f5e9; padding:15px; border-left: 5px solid #2e7d32; margin:20px 0;">
+                <p style="font-weight:bold; text-align:center;">Best to sell today: Maize & Yam</p>
+            </div>
+            
+            <button class="btn" onclick="openWhatsApp('Check today\'s market prices: Maize ₦85,000, Cassava ₦45,000, Yam ₦4,500, Rice ₦110,000, Tomato ₦28,000, Pepper ₦32,000')">
+                Send This Price To My WhatsApp
+            </button>
+        </div>
+        
+        <div id="weather" class="section">
+            <button class="back-btn" onclick="showHome()">← Back</button>
+            <h2>☀️ WEATHER FORECAST</h2>
+            <p>Ilorin, Kwara State</p>
+            
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:15px; margin:20px 0;">
+                <div style="background:#e8f5e9; padding:20px; text-align:center; border-radius:10px;">
+                    <h4>Temperature</h4>
+                    <p style="font-size:1.8rem; font-weight:bold; color:#2e7d32;">31°C</p>
+                </div>
+                <div style="background:#e8f5e9; padding:20px; text-align:center; border-radius:10px;">
+                    <h4>Condition</h4>
+                    <p style="font-size:1.5rem; font-weight:bold;">Sunny</p>
+                </div>
+                <div style="background:#e8f5e9; padding:20px; text-align:center; border-radius:10px;">
+                    <h4>Rain Chance</h4>
+                    <p style="font-size:1.5rem; font-weight:bold;">20%</p>
+                </div>
+                <div style="background:#e8f5e9; padding:20px; text-align:center; border-radius:10px;">
+                    <h4>Humidity</h4>
+                    <p style="font-size:1.5rem; font-weight:bold;">55%</p>
+                </div>
+                <div style="background:#e8f5e9; padding:20px; text-align:center; border-radius:10px;">
+                    <h4>Wind</h4>
+                    <p style="font-size:1.5rem; font-weight:bold;">12 km/h</p>
+                </div>
+            </div>
+            
+            <div style="background:#e8f5e9; padding:20px; border-left: 5px solid #2e7d32; margin:20px 0; border-radius:10px;">
+                <p style="font-weight:bold; text-align:center; font-size:1.2rem;">Good day to plant. No heavy rain expected.</p>
+            </div>
+            
+            <h3 style="text-align:center; margin:30px 0 20px;">3-Day Forecast</h3>
+            <div style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:15px;">
+                <div style="background:#fffde7; padding:15px; text-align:center; min-width:140px; border-radius:10px;">
+                    <h4>Today</h4>
+                    <p>31°C</p>
+                    <p>Sunny</p>
+                </div>
+                <div style="background:#fffde7; padding:15px; text-align:center; min-width:140px; border-radius:10px;">
+                    <h4>Tomorrow</h4>
+                    <p>29°C</p>
+                    <p>Light Rain</p>
+                </div>
+                <div style="background:#fffde7; padding:15px; text-align:center; min-width:140px; border-radius:10px;">
+                    <h4>Next Day</h4>
+                    <p>30°C</p>
+                    <p>Sunny</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="find-buyer" class="section">
+            <button class="back-btn" onclick="showHome()">← Back</button>
+            <h2>🤝 FIND BUYER</h2>
+            
+            <div style="margin:20px 0;">
+                <label for="buyer-name">Your Name:</label>
+                <input type="text" id="buyer-name" placeholder="Enter your full name" style="width:100%; padding:12px; margin:10px 0; border-radius:5px; border:1px solid #ccc;">
+                
+                <label for="buyer-crop">Crop:</label>
+                <select id="buyer-crop" style="width:100%; padding:12px; margin:10px 0; border-radius:5px; border:1px solid #ccc;">
+                    <option value="">-- Select Crop --</option>
+                    <option value="maize">Maize</option>
+                    <option value="cassava">Cassava</option>
+                    <option value="rice">Rice</option>
+                    <option value="yam">Yam</option>
+                    <option value="tomato">Tomato</option>
+                    <option value="pepper">Pepper</option>
+                </select>
+                
+                <label for="quantity">Quantity:</label>
+                <input type="text" id="quantity" placeholder="e.g., 10 bags, 50 tubers" style="width:100%; padding:12px; margin:10px 0; border-radius:5px; border:1px solid #ccc;">
+                
+                <label for="location">Location:</label>
+                <input type="text" id="location" placeholder="Your farm location" style="width:100%; padding:12px; margin:10px 0; border-radius:5px; border:1px solid #ccc;">
+                
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" placeholder="080XXXXXXXX" style="width:100%; padding:12px; margin:10px 0; border-radius:5px; border:1px solid #ccc;">
+                
+                <button class="btn" onclick="findBuyer()" style="margin-top:20px;">Find Buyer Now</button>
+            </div>
+            
+            <div id="buyer-result"></div>
+        </div>
+        
+        <div id="profit-calculator" class="section">
+            <button class="back-btn" onclick="showHome()">← Back</button>
+            <h2>📊 PROFIT CALCULATOR</h2>
+            
+            <div style="margin:20px 0;">
+                <label for="bags">How many bags?</label>
+                <input type="number" id="bags" placeholder="Number of bags" style="width:100%; padding:12px; margin:10px 0; border-radius:5px; border:1px solid #ccc;">
+                
+                <label for="cost-per-bag">Cost per bag (₦):</label>
+                <input type="number" id="cost-per-bag" placeholder="Cost to produce per bag" style="width:100%; padding:12px; margin:10px 0; border-radius:5px; border:1px solid #ccc;">
+                
+                <label for="selling-price">Selling price per bag (₦):</label>
+                <input type="number" id="selling-price" placeholder="Selling price per bag" style="width:100%; padding:12px; margin:10px 0; border-radius:5px; border:1px solid #ccc;">
+                
+                <button class="btn" onclick="calculateProfit()" style="margin-top:20px;">Calculate My Profit</button>
+            </div>
+            
+            <div id="profit-result"></div>
+        </div>
+        
+        <!-- CROP DOCTOR SECTION -->
+        <div id="crop-doctor" class="section">
+            <button class="back-btn" onclick="showHome()">← Back to Home</button>
+            <h2>🌾 CROP DOCTOR</h2>
+            <div style="margin:20px 0;">
+                <label for="crop">Select Crop:</label>
+                <select id="crop" style="width:100%; padding:15px; margin:10px 0; border-radius:10px; border:2px solid #ddd;">
+                    <option value="">-- Choose a Crop --</option>
+                    <option value="maize">Maize</option>
+                    <option value="cassava">Cassava</option>
+                    <option value="rice">Rice</option>
+                    <option value="yam">Yam</option>
+                    <option value="tomato">Tomato</option>
+                    <option value="pepper">Pepper</option>
+                </select>
+                
+                <label for="symptom">Select Symptom:</label>
+                <select id="symptom" style="width:100%; padding:15px; margin:10px 0; border-radius:10px; border:2px solid #ddd;">
+                    <option value="">-- Choose a Symptom --</option>
+                    <option value="yellow-leaves">Yellow leaves</option>
+                    <option value="black-spots">Black spots</option>
+                    <option value="wilting">Wilting</option>
+                    <option value="insects">Insects eating leaves</option>
+                    <option value="rotting">Rotting</option>
+                </select>
+                
+                <button class="btn" onclick="diagnoseCrop()" style="margin-top:20px;">Diagnose Disease</button>
+            </div>
+            
+            <div id="diagnosis-result"></div>
+        </div>
+    </div>
+
+    <script>
+        function setLanguage(lang) {
+            const el = document.getElementById('welcome-message');
+            if (lang === 'yo') el.textContent = 'E nle Agbe 🌾';
+            else if (lang === 'ha') el.textContent = 'Barka da zuwa Manomi 🌾';
+            else el.textContent = 'Welcome Farmer 🌾';
+        }
+        
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+        
+        function showHome() {
+            document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+        }
+        
+        function diagnoseCrop() {
+            const crop = document.getElementById('crop').value;
+            const symptom = document.getElementById('symptom').value;
+            const result = document.getElementById('diagnosis-result');
+            
+            if (!crop || !symptom) {
+                result.innerHTML = '<p style="background:#ffebee; padding:15px;">Please select both crop and symptom!</p>';
+                return;
+            }
+            
+            // Detailed diagnosis database
+            const diagnoses = {
+                'maize': {
+                    'yellow-leaves': {
+                        disease: 'Nitrogen Deficiency',
+                        cause: 'Lack of nitrogen in soil',
+                        treatment: 'Apply NPK fertilizer (15:15:15) or compost tea. Mix 2 cups of wood ash in 10 liters of water and spray on leaves.'
+                    },
+                    'black-spots': {
+                        disease: 'Leaf Spot Disease',
+                        cause: 'Fungal infection during humid conditions',
+                        treatment: 'Spray neem oil solution (20ml neem oil in 5 liters water) on affected plants. Remove and burn infected leaves.'
+                    },
+                    'wilting': {
+                        disease: 'Stalk Rot',
+                        cause: 'Fungal infection entering through roots',
+                        treatment: 'Improve drainage. Apply Trichoderma formulation (available at agro-dealers). Rotate with legumes next season.'
+                    },
+                    'insects': {
+                        disease: 'Armyworm Infestation',
+                        cause: 'Caterpillars feeding on leaves at night',
+                        treatment: 'Handpick caterpillars at night. Spray neem extract (1kg neem leaves boiled in 5 liters water, cooled and strained).'
+                    },
+                    'rotting': {
+                        disease: 'Ear Rot',
+                        cause: 'Fungal infection during storage or wet harvest',
+                        treatment: 'Harvest at right maturity. Dry ears properly before storage. Store with neem leaves.'
+                    }
+                },
+                'cassava': {
+                    'yellow-leaves': {
+                        disease: 'Cassava Mosaic Disease',
+                        cause: 'Virus transmitted by whiteflies',
+                        treatment: 'Use healthy stem cuttings. Control whiteflies with neem spray. Plant resistant varieties.'
+                    },
+                    'black-spots': {
+                        disease: 'Cassava Brown Leaf Spot',
+                        cause: 'Fungal infection in humid weather',
+                        treatment: 'Remove and destroy infected leaves. Spray with wood ash solution (3 cups in 10 liters water).'
+                    },
+                    'wilting': {
+                        disease: 'Cassava Bacterial Blight',
+                        cause: 'Bacteria entering through wounds',
+                        treatment: 'Avoid injuring plants during weeding. Apply copper oxychloride if available. Use disease-free cuttings.'
+                    },
+                    'insects': {
+                        disease: 'Cassava Mealybug',
+                        cause: 'Small insects sucking plant juices',
+                        treatment: 'Introduce beneficial wasps if available. Spray soapy water (50g soap in 10 liters water).'
+                    },
+                    'rotting': {
+                        disease: 'Cassava Root Rot',
+                        cause: 'Fungal infection in waterlogged soil',
+                        treatment: 'Improve drainage. Rotate with cereals. Apply compost to improve soil structure.'
+                    }
+                },
+                'rice': {
+                    'yellow-leaves': {
+                        disease: 'Iron Deficiency',
+                        cause: 'High pH soil preventing iron uptake',
+                        treatment: 'Apply ammonium sulfate to acidify soil. Use compost rich in organic matter.'
+                    },
+                    'black-spots': {
+                        disease: 'Brown Spot Disease',
+                        cause: 'Fungal attack during high humidity',
+                        treatment: 'Apply potassium fertilizer. Spray neem oil solution weekly during outbreak.'
+                    },
+                    'wilting': {
+                        disease: 'Bacterial Leaf Blight',
+                        cause: 'Bacteria entering through leaf pores',
+                        treatment: 'Use resistant varieties. Avoid excessive nitrogen. Apply brassica seed meal.'
+                    },
+                    'insects': {
+                        disease: 'Rice Stem Borer',
+                        cause: 'Caterpillars boring into stems',
+                        treatment: 'Flood fields intermittently. Handpick egg masses. Use light traps at night.'
+                    },
+                    'rotting': {
+                        disease: 'Sheath Rot',
+                        cause: 'Fungal infection during grain filling',
+                        treatment: 'Improve air circulation. Reduce nitrogen application. Apply neem cake.'
+                    }
+                },
+                'yam': {
+                    'yellow-leaves': {
+                        disease: 'Yam Chlorosis',
+                        cause: 'Viral disease spread by beetles',
+                        treatment: 'Control beetles with neem spray. Remove infected plants. Use healthy tuber sets.'
+                    },
+                    'black-spots': {
+                        disease: 'Yam Rust',
+                        cause: 'Fungal infection in humid conditions',
+                        treatment: 'Improve spacing for air flow. Spray milk solution (1:10 with water). Apply compost.'
+                    },
+                    'wilting': {
+                        disease: 'Yam Wilt',
+                        cause: 'Fungal infection in soil',
+                        treatment: 'Rotate with cereals. Treat setts with wood ash before planting. Improve drainage.'
+                    },
+                    'insects': {
+                        disease: 'Yam Beetle',
+                        cause: 'Beetles eating leaves and tubers',
+                        treatment: 'Handpick beetles early morning. Apply neem powder around plants. Use trap crops.'
+                    },
+                    'rotting': {
+                        disease: 'Yam Soft Rot',
+                        cause: 'Bacterial infection during storage',
+                        treatment: 'Dry tubers thoroughly before storage. Dust with wood ash. Store in well-ventilated place.'
+                    }
+                },
+                'tomato': {
+                    'yellow-leaves': {
+                        disease: 'Early Blight',
+                        cause: 'Fungal infection from soil splash',
+                        treatment: 'Mulch around plants. Remove lower leaves touching ground. Spray compost tea weekly.'
+                    },
+                    'black-spots': {
+                        disease: 'Septoria Leaf Spot',
+                        cause: 'Fungal spores in warm moist conditions',
+                        treatment: 'Water at base of plants. Apply neem oil solution. Space plants adequately.'
+                    },
+                    'wilting': {
+                        disease: 'Fusarium Wilt',
+                        cause: 'Soil-borne fungal infection',
+                        treatment: 'Plant resistant varieties. Solarize soil with plastic. Rotate with grass family.'
+                    },
+                    'insects': {
+                        disease: 'Tomato Hornworm',
+                        cause: 'Large caterpillars eating leaves and fruits',
+                        treatment: 'Handpick and destroy. Encourage bird predators. Plant basil nearby.'
+                    },
+                    'rotting': {
+                        disease: 'Blossom End Rot',
+                        cause: 'Calcium deficiency during fruit development',
+                        treatment: 'Maintain even moisture. Apply lime if soil acidic. Mulch heavily around plants.'
+                    }
+                },
+                'pepper': {
+                    'yellow-leaves': {
+                        disease: 'Pepper Chlorosis',
+                        cause: 'Nutrient deficiency or viral infection',
+                        treatment: 'Apply balanced NPK fertilizer. Control aphids with neem spray. Remove infected plants.'
+                    },
+                    'black-spots': {
+                        disease: 'Anthracnose',
+                        cause: 'Fungal infection during ripening',
+                        treatment: 'Harvest fruits early. Apply neem extract spray. Improve air circulation.'
+                    },
+                    'wilting': {
+                        disease: 'Phytophthora Blight',
+                        cause: 'Water mold in poorly drained soil',
+                        treatment: 'Improve drainage. Apply wood ash around base. Avoid overhead watering.'
+                    },
+                    'insects': {
+                        disease: 'Aphid Infestation',
+                        cause: 'Small insects sucking plant sap',
+                        treatment: 'Spray soapy water solution. Introduce ladybird beetles. Plant companion marigolds.'
+                    },
+                    'rotting': {
+                        disease: 'Soft Rot',
+                        cause: 'Bacterial infection entering through wounds',
+                        treatment: 'Handle fruits gently. Apply wood ash to cuts. Store in cool dry place.'
+                    }
+                }
+            };
+            
+            const diagnosis = diagnoses[crop][symptom];
+            
+            result.innerHTML = `
+                <div style="background:#e8f5e9; padding:20px; border-left: 5px solid #2e7d32;">
+                    <h3>Disease: ${diagnosis.disease}</h3>
+                    <p><strong>Cause:</strong> ${diagnosis.cause}</p>
+                    <p><strong>Local Treatment:</strong> ${diagnosis.treatment}</p>
+                    <p style="margin-top: 15px; font-weight: bold;">If no improvement in 3 days, call Extension Worker.</p>
+                </div>
+            `;
+        }
+        // WhatsApp function
+        function openWhatsApp(message) {
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/2347084707200?text=${encodedMessage}`, '_blank');
+        }
+        
+        // Find Buyer function
+        function findBuyer() {
+            const name = document.getElementById('buyer-name').value;
+            const crop = document.getElementById('buyer-crop').value;
+            const quantity = document.getElementById('quantity').value;
+            const location = document.getElementById('location').value;
+            const phone = document.getElementById('phone').value;
+            const resultDiv = document.getElementById('buyer-result');
+            
+            if (!name || !crop || !quantity || !location || !phone) {
+                resultDiv.innerHTML = '<div style="background:#ffebee; padding:15px; border-left: 5px solid #f44336; margin:20px 0;"><p>Please fill all fields!</p></div>';
+                return;
+            }
+            
+            resultDiv.innerHTML = `
+                <div style="background:#e8f5e9; padding:20px; border-left: 5px solid #2e7d32; margin:20px 0; border-radius:10px;">
+                    <h3 style="color:#2e7d32;">Success! We found 3 buyers for you:</h3>
+                    <div style="margin:20px 0;">
+                        <div style="background:white; padding:15px; margin:15px 0; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+                            <h4>Alhaji Musa - Ilorin Market</h4>
+                            <p>Offer: ₦88,000/bag</p>
+                            <button class="btn" onclick="contactBuyer('Alhaji Musa')" style="background:#25D366; margin:10px 0;">Chat Buyer on WhatsApp</button>
+                        </div>
+                        <div style="background:white; padding:15px; margin:15px 0; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+                            <h4>Mama Nkechi - Mandate Market</h4>
+                            <p>Offer: ₦86,500/bag</p>
+                            <button class="btn" onclick="contactBuyer('Mama Nkechi')" style="background:#25D366; margin:10px 0;">Chat Buyer on WhatsApp</button>
+                        </div>
+                        <div style="background:white; padding:15px; margin:15px 0; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+                            <h4>Kwara Agro Ltd</h4>
+                            <p>Offer: ₦90,000/bag</p>
+                            <button class="btn" onclick="contactBuyer('Kwara Agro Ltd')" style="background:#25D366; margin:10px 0;">Chat Buyer on WhatsApp</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Contact Buyer function
+        function contactBuyer(buyerName) {
+            const message = encodeURIComponent(`Hello, I want to sell my crop from FarmTech`);
+            window.open(`https://wa.me/2347084707200?text=${message}`, '_blank');
+        }
+        
+        // Profit Calculator function
+        function calculateProfit() {
+            const bags = parseFloat(document.getElementById('bags').value);
+            const costPerBag = parseFloat(document.getElementById('cost-per-bag').value);
+            const sellingPrice = parseFloat(document.getElementById('selling-price').value);
+            const resultDiv = document.getElementById('profit-result');
+            
+            if (isNaN(bags) || isNaN(costPerBag) || isNaN(sellingPrice)) {
+                resultDiv.innerHTML = '<div style="background:#ffebee; padding:15px; border-left: 5px solid #f44336; margin:20px 0;"><p>Please enter valid numbers in all fields!</p></div>';
+                return;
+            }
+            
+            const totalSales = bags * sellingPrice;
+            const totalCost = bags * costPerBag;
+            const profit = totalSales - totalCost;
+            
+            // Format numbers with commas
+            const formattedSales = totalSales.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });
+            const formattedProfit = Math.abs(profit).toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });
+            
+            let message = '';
+            if (profit > 0) {
+                message = `<span style="color: green; font-weight: bold;">Congrats! You go make money! 💰</span>`;
+            } else {
+                message = `<span style="color: red; font-weight: bold;">Increase selling price. 🔺</span>`;
+            }
+            
+            resultDiv.innerHTML = `
+                <div style="background:#e8f5e9; padding:20px; border-left: 5px solid #2e7d32; margin:20px 0; border-radius:10px;">
+                    <h3>Profit Calculation Results</h3>
+                    <p><strong>Total Sales:</strong> ${formattedSales}</p>
+                    <p><strong>Total Cost:</strong> ${totalCost.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' })}</p>
+                    <p><strong>Profit:</strong> ${profit >= 0 ? '' : '-'}${formattedProfit}</p>
+                    <p style="margin-top: 15px;">${message}</p>
+                </div>
+            `;
+        }
+    </script>
+    
+    <footer style="background:#2e7d32; color:white; text-align:center; padding:20px; margin-top:30px;">
+        <div style="font-style:italic; max-width:800px; margin:0 auto 20px; padding:15px; background:rgba(255,255,255,0.1);">
+            "My uncle for Ilorin lose 10 bags of maize last year because e no know disease. FarmTech go stop that."
+        </div>
+        <p>Built by Yahaya Ibrahim Mohammed - Team FarmTech, Kwara State</p>
+    </footer>
+</body>
+</html>
